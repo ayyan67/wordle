@@ -1,32 +1,29 @@
-import { useState, useEffect } from 'react'
+import { useState} from 'react'
+import { createGame } from './api'
 import './App.css'
 
 const API_URL = 'http://localhost:8000'
 
 function App() {
-  const [message, setMessage] = useState('')
-  const [loading, setLoading] = useState(true)
+  const [game, setGame] = useState(null)
+  const [error, setError] = useState('')
+  async function handleNewGame() {
 
-  useEffect(() => {
-    fetch(`${API_URL}/`)
-      .then((response) => response.json())
-      .then((data) => {
-        setMessage(data.message)
-        setLoading(false)
-      })
-      .catch((error) => {
-        console.error('Error fetching from API:', error)
-        setMessage('Failed to connect to API')
-        setLoading(false)
-      })
-  }, [])
+    try{
+    const data = await createGame(5)
+    setError('')
+    setGame(data)
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   return (
     <>
       <h1>Wordle</h1>
-      <div className="card">
-        <button>{loading ? 'Loading...' : message}</button>
-      </div>
+      <button onClick={handleNewGame}>New game</button>
+      {error && <p>{error}</p>}
+      {game && <p>You have {game.max_guesses} guesses</p>}
     </>
   )
 }
