@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import './App.css'
 
+
 const API_URL = 'http://localhost:8000'
 
 function App() {
@@ -25,7 +26,7 @@ function App() {
     <>
       <h1>Wordle</h1>
       <div className="card">
-        <p>API Response: {loading ? 'Loading...' : message}</p>
+        <button>{loading ? 'Loading...' : message}</button>
       </div>
     </>
   )
